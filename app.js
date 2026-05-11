@@ -186,8 +186,9 @@ function renderProducts() {
   visible.forEach((item) => {
     const col = document.createElement("div");
     col.className = "col-sm-6 col-lg-4";
+    const inCart = cart.some((c) => c.id === item.id);
     col.innerHTML = `
-      <div class="dress-card">
+      <div class="dress-card ${inCart ? "in-cart" : ""}">
         <img src="${item.image}" alt="${item.name}" />
         <div class="card-body">
           <span class="tag">${item.tag}</span>
@@ -195,7 +196,7 @@ function renderProducts() {
           <p>${item.desc}</p>
           <div class="card-footer">
             <span class="price">${formatMoney(item.price)}</span>
-            <button class="secondary" data-id="${item.id}">Agregar</button>
+            <button class="secondary${inCart ? " added" : ""}" data-id="${item.id}">${inCart ? "Agregado ✓" : "Agregar"}</button>
           </div>
         </div>
       </div>
@@ -205,6 +206,7 @@ function renderProducts() {
 }
 
 function updateCart() {
+  renderProducts();
   cartItems.innerHTML = "";
   let subtotal = 0;
 
